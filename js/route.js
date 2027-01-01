@@ -25,14 +25,38 @@ const Search = {
       'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=15&accept-language=ar' +
       '&viewbox=' + [c.lng - d, c.lat + d, c.lng + d, c.lat - d].join(',') +
       '&q=' + encodeURIComponent(query);
+    let list = [];
     try {
       const r = await fetch(url, { headers: { Accept: 'application/json' } });
-      const list = await r.json();
-      this.lastResults = list;
-      this.render(list, query);
+      list = await r.json();
     } catch (e) {
-      $('#searchResults').innerHTML = '<div class="empty">مفيش نتايج — يمكن مفيش إنترنت</div>';
+      list = [];
     }
+    // places already on the map that match the same words
+    const q = query.replace(/^ال/, '').toLowerCase();
+    const poiHits = [];
+    if (typeof POI !== 'undefined' && POI.items.length) {
+      for (const it of POI.items) {
+        const nm = (it.name || '').toLowerCase();
+        if (nm && (nm.includes(q) || q.includes(nm)) && !poiHits.some((x) => x.id === it.id)) {
+          poiHits.push(it);
+          if (poiHits.length >= 6) break;
+        }
+      }
+    }
+    const merged = poiHits
+      .map((it) => ({
+        name: it.name,
+        display_name: (POI.cats.find((c) => c.id === it.cat) || {}).label + ' · ' + it.name,
+        lat: it.lat,
+        lon: it.lon,
+        type: 'place',
+        _poi: it,
+      }))
+      .concat(list);
+    this.lastResults = merged;
+    this.render(merged, query);
+    if (!merged.length) $('#searchResults').innerHTML = '<div class="empty">مفيش نتايج لـ «' + esc(query) + '»</div>';
   },
 
   render(list, query) {
@@ -56,7 +80,12 @@ const Search = {
     box.querySelectorAll('.item').forEach((el) => {
       el.addEventListener('click', () => {
         const p = this.lastResults[+el.dataset.i];
-        this.pick(p);
+        if (p._poi) {
+          hideSheets();
+          POI.card(p._poi);
+        } else {
+          this.pick(p);
+        }
       });
     });
   },
