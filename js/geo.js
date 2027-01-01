@@ -83,9 +83,12 @@ const Geo = {
       this.accCircle.setRadius(Math.max(8, here.acc || 20));
     }
     if (this.follow && !App.state.navigating) {
-      const z = App.map.getZoom();
-      App.map.panTo([here.lat, here.lng], { animate: true, duration: 0.4 });
-      if (z < 15) App.map.setZoom(16);
+      if (!this.firstFix) {
+        this.firstFix = true;
+        App.map.setView([here.lat, here.lng], 16, { animate: false });
+      } else {
+        App.map.panTo([here.lat, here.lng], { animate: true, duration: 0.4 });
+      }
     }
   },
 

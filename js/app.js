@@ -4,6 +4,18 @@
 (function () {
   const chips = new Map();
 
+  function setTheme(t) {
+    App.state.theme = t;
+    document.body.classList.toggle('night', t === 'night');
+    document.body.classList.toggle('day', t === 'day');
+    const box = document.getElementById('nightToggle');
+    if (box) box.checked = t === 'night';
+    store.set('theme', t);
+    const map = document.getElementById('map');
+    if (map) map.style.background = t === 'night' ? '#0b1119' : '#eef2f7';
+  }
+  App.setTheme = setTheme;
+
   App.setStatus = function (key, msg) {
     if (msg) chips.set(key, msg);
     else chips.delete(key);
@@ -113,10 +125,8 @@
 
     // layers
     document.getElementById('railToggle').addEventListener('change', (e) => Rail.toggle(e.target.checked));
-    document.getElementById('darkToggle').addEventListener('change', (e) => {
-      document.body.classList.toggle('darkmap', e.target.checked);
-      store.set('darkmap', e.target.checked);
-    });
+    document.getElementById('nightToggle').addEventListener('change', (e) => setTheme(e.target.checked ? 'night' : 'day'));
+    document.getElementById('themeBtn').addEventListener('click', () => setTheme(App.state.theme === 'night' ? 'day' : 'night'));
     document.getElementById('speedToggle').addEventListener('change', (e) => {
       App.state.speedOn = e.target.checked;
       store.set('speedOn', e.target.checked);
@@ -160,9 +170,9 @@
     const trailOn = store.get('trailOn', true);
     App.state.speedOn = speedOn;
     App.state.trailOn = trailOn;
-    const dark = store.get('darkmap', true);
-    document.body.classList.toggle('darkmap', dark);
-    document.getElementById('darkToggle').checked = dark;
+    const saved = store.get('theme', null);
+    const sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(saved || (sysDark ? 'night' : 'day'));
     document.getElementById('speedToggle').checked = speedOn;
     document.getElementById('trailToggle').checked = trailOn;
   }

@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="css/app.css">
 </head>
-<body>
+<body class="day">
 
 <div id="map"></div>
 
@@ -24,6 +24,10 @@
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+  <button id="themeBtn" class="round" aria-label="الوضع الليلي أو النهاري">
+    <svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.6M12 19v2.6M2.4 12h2.6M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
+    <svg class="ic-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.4 8.4 0 1 0 20 14.5z"/></svg>
+  </button>
   <button id="layersBtn" class="round" aria-label="الطبقات">
     <svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>
   </button>
@@ -142,7 +146,7 @@
   <div class="sheetHead"><h2>الطبقات</h2><button class="round small" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheetBody">
     <label class="switch"><span>شبكة القطارات والمحطات</span><input type="checkbox" id="railToggle"><i></i></label>
-    <label class="switch"><span>خريطة داكنة</span><input type="checkbox" id="darkToggle" checked><i></i></label>
+    <label class="switch"><span>الوضع الليلي</span><input type="checkbox" id="nightToggle"><i></i></label>
     <label class="switch"><span>عداد السرعة</span><input type="checkbox" id="speedToggle" checked><i></i></label>
     <label class="switch"><span>مسار الرحلة المسجّلة أثناء التسجيل</span><input type="checkbox" id="trailToggle" checked><i></i></label>
     <p class="hint">بيانات الخرائط والقطارات من OpenStreetMap.</p>
