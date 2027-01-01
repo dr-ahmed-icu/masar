@@ -219,3 +219,30 @@ body.night #themeBtn .ic-moon{display:none}
 body.day .sheet{background:#fff}
 body.day #toast{background:#fff;color:#101a26}
 body.day .me-dot{border-color:#fff}
+
+/* ---------- places ---------- */
+.poi-wrap{background:none;border:0;overflow:visible}
+.poi{width:26px;height:26px;border-radius:99px;background:var(--c);border:2px solid #fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.35);display:grid;place-items:center;color:#fff}
+body.night .poi{border-color:#0f1724}
+.poi svg{width:15px;height:15px;stroke:#fff;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.poiChips{display:flex;flex-wrap:wrap;gap:8px}
+.poiChip{display:flex;align-items:center;gap:7px;background:var(--surface2);border:1px solid var(--line);
+  border-radius:99px;padding:8px 13px;font-size:13px;color:var(--dim)}
+.poiChip i{width:11px;height:11px;border-radius:99px;background:var(--c);opacity:.45;flex:0 0 auto}
+.poiChip b{font-weight:700;font-size:12px;opacity:.85}
+.poiChip.on{color:var(--txt);border-color:var(--c)}
+.poiChip.on i{opacity:1}
+.plSub{color:var(--dim);font-size:13px;margin-bottom:12px}
+.plRow{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.plDist{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 14px;text-align:center;min-width:96px}
+.plDist b{display:block;font-size:18px}
+.plDist small{color:var(--dim);font-size:11px}
+.plMeta{flex:1;color:var(--dim);font-size:12.5px;line-height:1.5}
+#bottombar button{min-width:58px;padding:8px 10px}
+
+.poi-label{position:absolute;top:27px;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:10.5px;line-height:1.35;background:rgba(255,255,255,.94);color:#16202c;padding:1px 6px;
+  border-radius:7px;border:1px solid rgba(16,26,38,.10);box-shadow:0 1px 4px rgba(0,0,0,.12);max-width:130px;
+  overflow:hidden;text-overflow:ellipsis}
+body.night .poi-label{background:rgba(18,26,38,.92);color:#e9f1fb;border-color:rgba(255,255,255,.10)}

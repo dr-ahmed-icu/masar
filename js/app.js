@@ -25,6 +25,18 @@
       .join('');
   };
 
+  App.showPlaceCard = function (p) {
+    App.state.cardPlace = p;
+    App.state.dest = { lat: p.lat, lng: p.lon, name: p.name };
+    document.getElementById('plName').textContent = p.name;
+    document.getElementById('plSub').textContent = p.sub || '';
+    document.getElementById('plDist').textContent = p.dist != null ? fmtDist(p.dist) : '—';
+    document.getElementById('plMeta').textContent = p.meta || '';
+    showSheet('sheetPlace');
+    App.map.setView([p.lat, p.lon], Math.max(App.map.getZoom(), 16), { animate: true });
+    App.showDestMarker();
+  };
+
   App.setDestination = function (d) {
     App.state.dest = d;
   };
@@ -92,6 +104,10 @@
         } else if (act === 'record') {
           Trips.renderList();
           showSheet('sheetRecord');
+        } else if (act === 'places') {
+          showSheet('sheetPlaces');
+          if (!POI.on) POI.turnOn();
+          POI.renderChips();
         } else if (act === 'offline') {
           showSheet('sheetOffline');
           Offline.estimate();
@@ -137,6 +153,18 @@
       store.set('trailOn', e.target.checked);
     });
 
+    document.getElementById('plGo').addEventListener('click', () => {
+      const p = App.state.cardPlace;
+      if (!p) return;
+      hideSheets();
+      Route.open(p.name);
+    });
+    document.getElementById('poiReload').addEventListener('click', () => {
+      POI.lastKey = '';
+      POI.load();
+      toast('بحدّث الأماكن…');
+    });
+
     // station sheet
     document.getElementById('stShowLine').addEventListener('click', () => Rail.showLine());
     document.getElementById('stRouteHere').addEventListener('click', () => Rail.routeHere());
@@ -154,6 +182,9 @@
         Route.open(r.name);
       });
     });
+    App.map.on('moveend', () => POI.schedule());
+    App.map.on('zoomend', () => POI.schedule());
+
     App.map.on('dragstart', () => {
       Geo.follow = false;
       clearTimeout(pressTimer);
@@ -199,6 +230,7 @@
     wire();
     restore();
     Offline.init();
+    POI.init();
     Trips.renderList();
     Geo.start();
 

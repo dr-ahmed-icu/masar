@@ -22,7 +22,7 @@ const Search = {
     const c = App.map.getCenter();
     const d = 0.6;
     const url =
-      'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=9&accept-language=ar' +
+      'https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=15&accept-language=ar' +
       '&viewbox=' + [c.lng - d, c.lat + d, c.lng + d, c.lat - d].join(',') +
       '&q=' + encodeURIComponent(query);
     try {
@@ -64,11 +64,16 @@ const Search = {
   pick(p) {
     const latlng = [parseFloat(p.lat), parseFloat(p.lon)];
     const name = (p.name || p.display_name.split(',')[0] || '').trim();
+    const me = App.state.pos;
     hideSheets();
-    App.setDestination({ lat: latlng[0], lng: latlng[1], name });
-    App.map.setView(latlng, Math.max(App.map.getZoom(), 15), { animate: true });
-    App.showDestMarker();
-    Route.open(name);
+    App.showPlaceCard({
+      name,
+      sub: p.type ? p.type : '',
+      dist: me ? haversine(me, { lat: latlng[0], lng: latlng[1] }) : null,
+      meta: (p.display_name || '').replace(name, '').replace(/^,\s*/, '').slice(0, 120),
+      lat: latlng[0],
+      lon: latlng[1],
+    });
   },
 
   async reverse(latlng) {

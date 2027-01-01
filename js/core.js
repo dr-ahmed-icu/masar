@@ -105,9 +105,10 @@ const Tiles = {
     if (this.db) return this.db;
     if (!window.indexedDB) throw new Error('no-idb');
     this.db = await new Promise((res, rej) => {
-      const r = indexedDB.open('masar-tiles', 1);
+      const r = indexedDB.open('masar-tiles', 2);
       r.onupgradeneeded = () => {
         if (!r.result.objectStoreNames.contains('tiles')) r.result.createObjectStore('tiles');
+        if (!r.result.objectStoreNames.contains('poi')) r.result.createObjectStore('poi');
       };
       r.onsuccess = () => res(r.result);
       r.onerror = () => rej(r.error);
